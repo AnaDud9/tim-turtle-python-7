@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маршрутний лист: Пригоди Черепашки-Програміста Тіма</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Стилізація під ігрову консоль/стару гру */
+        body {
+            font-family: 'Roboto Mono', monospace; /* Моноширинний шрифт для коду та консолі */
+            background-color: #0b2447; /* Темно-синій фон */
+            color: #a5d6a7; /* Світло-зелений текст (консольний ефект) */
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            text-shadow: 0 0 5px rgba(165, 214, 167, 0.5); /* Невелике свічення */
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 5px solid #a5d6a7; /* Рамка ігрового екрана */
+            padding: 20px;
+            background-color: #19376d; /* Трохи світліший синій для вмісту */
+            box-shadow: 0 0 20px rgba(165, 214, 167, 0.8);
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive; /* Піксельний шрифт для заголовків */
+            color: #ffe082; /* Жовто-золотий колір */
+            text-align: center;
+            border-bottom: 3px dashed #a5d6a7;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        h2, h3 {
+            color: #e0f7fa; /* Блакитний колір для підзаголовків */
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            margin-top: 30px;
+            border-left: 5px solid #a5d6a7;
+            padding-left: 10px;
+        }
+
+        .level-card {
+            background-color: #3f72af; /* Темніший фон для блоку рівня */
+            border: 2px solid #a5d6a7;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .level-card p {
+            margin: 5px 0;
+        }
+
+        code, pre {
+            background-color: #0d1b2a; /* Фон для коду */
+            color: #ffcc80; /* Помаранчевий колір для команд */
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        pre {
+            padding: 10px;
+            overflow-x: auto;
+        }
+
+        .hint-table, .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .hint-table th, .hint-table td, .score-table th, .score-table td {
+            border: 1px solid #a5d6a7;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .hint-table th, .score-table th {
+            background-color: #1e5799;
+            color: #ffe082;
+            text-transform: uppercase;
+        }
+
+        .score-table td:nth-child(3), .score-table td:nth-child(2) {
+            text-align: center;
+        }
+        
+        .turtle-intro {
+            background-color: #2a6f47;
+            padding: 15px;
+            border: 3px solid #66bb6a;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .task-description {
+            font-weight: bold;
+            color: #fff;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="turtle-intro">
+        <h1>🐢 Маршрутний лист: Пригоди Черепашки-Програміста Тіма 💾</h1>
+        <p>Привіт, юний програмісте! Я — Тім, Черепашка-Програміст. Мої програми для малювання ламаються, і мені потрібна твоя допомога! Твоє завдання — пройти цей маршрут, закріпивши навички роботи з консольними командами.</p>
+        <p>А вже на наступному уроці, ми спробуємо пофіксити мої програми 🙌</p>
+    </div>
+
+    <h2>🗺️ Карта завдань</h2>
+
+    <h2>🛠️ Підказки від Тіма: Базові команди Python</h2>
+    <table class="hint-table">
+        <thead>
+            <tr>
+                <th>Команда/Оператор</th>
+                <th>Призначення</th>
+                <th>Приклад</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>print("текст")</td>
+                <td>Виведення тексту або значення змінної на екран.</td>
+                <td>print("Game Over")</td>
+            </tr>
+            <tr>
+                <td>input("запит")</td>
+                <td>Запит даних у користувача. УВАГА: завжди повертає текст (string).</td>
+                <td>name = input("Enter name: ")</td>
+            </tr>
+            <tr>
+                <td>int(значення)</td>
+                <td>Перетворює текст на ціле число для обчислень.</td>
+                <td>num = int(input("Number: "))</td>
+            </tr>
+            <tr>
+                <td>+, -, *, /</td>
+                <td>Стандартні арифметичні операції.</td>
+                <td>result = a * b</td>
+            </tr>
+            <tr>
+                <td>%</td>
+                <td>Оператор залишок від ділення (наприклад, для визначення парності).</td>
+                <td>5 % 2 дорівнює 1</td>
+            </tr>
+            <tr>
+                <td>//</td>
+                <td>Оператор цілочисельного ділення (відкидає дробову частину).</td>
+                <td>5 // 2 дорівнює 2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>📝 Практичні завдання: Квести Тіма</h2>
+
+    <div class="level-card">
+        <h3>🏆 Рівень 1 (2 бали)</h3>
+        
+        <p>1. Знайомство з користувачем</p>
+        <p>Створи програму, яка виводить на екран: <strong>"Ласкаво просимо до світу Python! 🐢"</strong></p>
+
+        <p>2. Реєстрація мандрівника</p>
+        <p>Програма має запитати ім'я і вивести: <strong>"Чудово, [Ім'я користувача]! Починаємо нашу подорож."</strong></p>
+        <p class="task-description">Підказка: Використай input() та print().</p>
+    </div>
+    
+    <div class="level-card">
+        <h3>🏅 Рівень 2 (3 бали)</h3>
+
+        <p>3. Калькулятор швидкості</p>
+        <p>Тім проповз дві ділянки. Запитай у користувача дві відстані (числа) та обчисли загальну відстань. Виведи: <strong>"Загальний шлях Тіма складає [Результат] метрів."</strong></p>
+        <p class="task-description">🔥 Не забудь перетворити введені дані на число за допомогою int().</p>
+        
+        <p>4. Обчислення вартості</p>
+        <p>Запитай ціну одного олівця і кількість олівців. Обчисли та виведи загальну вартість: <strong>"До оплати: [Вартість] грн."</strong></p>
+    </div>
+
+    <div class="level-card">
+        <h3>💡 Рівень 3 (3 бали)</h3>
+
+        <p>5. Периметр і площа прямокутника</p>
+        <p>Запитай довжину та ширину. Обчисли та виведи обидва результати:</p>
+        <ul>
+            <li>Периметр: P = 2 * (довжина + ширина)</li>
+            <li>Площа: S = довжина * ширина</li>
+        </ul>
+    </div>
+
+    <div class="level-card">
+        <h3>⭐ Рівень 4 (4 бали)</h3>
+
+        <p>6. Черепашка-кресляр — Квест Творчості</p>
+        <p>Використай бібліотеку turtle для малювання:</p>
+        <ol>
+            <li>Імпортуй бібліотеку: from turtle import *</li>
+            <li>Запитай у користувача довжину сторони квадрата (N).</li>
+            <li>Намалюй квадрат з цією довжиною сторони.</li>
+            <li>Бонус (для 12 балів): Після малювання Тім має від'їхати назад на N кроків і повернути на 45°.</li>
+        </ol>
+        <p class="task-description">Потрібні команди: forward(N), right(90), backward(N).</p>
+    </div>
+
+    <div class="level-card">
+        <h3>Ваша оцінка - це, сума виконаних завдань</h3>
+        <h3>2 бали + 3 бали + 3 бали + 4 бали = 12 балів</h3>
+        <h3>Завдання можете виконувати не по порядку 😅</h3>
+    </div>
+
+    <p style="text-align: center; margin-top: 30px; color: #ffe082;">Бажаю успіху! Я вірю, що ти допоможеш мені повернути мої програми до життя! 🚀</p>
+
+</div>
+
+</body>
+</html>
